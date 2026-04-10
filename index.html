@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Piece Battle Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <h1>One Piece Battle Tracker</h1>
+      <p>Selecciona dos equipos, controla habilidades y avanza rondas con cooldown.</p>
+    </div>
+    <div class="meta">
+      <button id="resetButton" type="button">Resetear partida</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel panel-left">
+      <div class="card" id="selectionCard">
+        <h2>Selección de equipos</h2>
+        <div class="player-toggle">
+          <button id="selectPlayer1" type="button" class="player-toggle-button active">Equipo 1</button>
+          <button id="selectPlayer2" type="button" class="player-toggle-button">Equipo 2</button>
+        </div>
+        <div class="team-status-row">
+          <div id="player1Status" class="team-status">Equipo 1: 0/15</div>
+          <div id="player2Status" class="team-status">Equipo 2: 0/15</div>
+        </div>
+        <div class="controls-row">
+          <input id="searchInput" type="search" placeholder="Buscar personaje..." />
+          <button id="addSelectedButton" type="button">Agregar al equipo</button>
+        </div>
+        <select id="characterSelect" size="12"></select>
+        <div id="characterDetails" class="details hidden"></div>
+        <button id="startGameButton" type="button" class="wide-button">Iniciar partida</button>
+      </div>
+
+      <div class="card hidden" id="selectionSummaryCard">
+        <h2>Equipos seleccionados</h2>
+        <div id="selectionSummary" class="selected-team-grid"></div>
+      </div>
+    </section>
+
+    <section class="panel panel-right">
+      <div class="card hidden" id="battleControlCard">
+        <div class="status-row">
+          <div><strong>Ronda:</strong> <span id="roundCounter">1</span></div>
+          <button id="advanceRoundButton" type="button">Avanzar ronda</button>
+        </div>
+        <div class="status-row">
+          <button id="backToSelectionButton" type="button">Volver a selección</button>
+        </div>
+        <p id="battleMessage" class="details" style="margin-top:1rem; padding:1rem;"></p>
+      </div>
+
+      <div class="card card-full">
+        <h2 id="battleTitle">Partida activa</h2>
+        <div id="battleDetails" class="battle-details"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Edición local. Los cambios se mantienen en el navegador.</p>
+  </footer>
+
+  <script src="characters.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
